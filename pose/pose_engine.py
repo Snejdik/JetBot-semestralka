@@ -3,7 +3,7 @@
 
 Vstup 224x224 RGB, výstup 18 heatmap 56x56 (+ 42 map PAF, tady nepotřeba: počítáme jednoho člověka).
 Body: viz KP (COCO + neck). Souřadnice jdou vrátit v pixelech zdrojového snímku.
-Nic nemění stávající soubory v gestures/. Běží v kontejneru jetbot_jupyter (Python 3.6, TensorRT 7.1).
+Nemění soubory v gestures/ (modul kamery). Běží v kontejneru jetbot_jupyter (Python 3.6, TensorRT 7.1).
 """
 import json
 import math

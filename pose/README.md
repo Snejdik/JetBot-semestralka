@@ -1,10 +1,10 @@
 # JetBot: gesta na dálku (kostra těla)
 
-Vedle `gestures/` (gesta rukou na 50 cm). Tady se ovládá JetBot **gesty paží z 2–4 m** a **sleduje tě**, i když se otočíš zády.
+Ovládání JetBota **gestami paží z kostry těla z 2–4 m** a **sleduje tě**, i když se otočíš zády.
 Stav k 26. 11. 2026: řízení pohybu je přepsané (viz *Pohyb*). Otestované **jen v simulaci** (falešný robot a kamera); nová verze se na skutečném robotovi s člověkem **zatím nezkoušela**.
 
 ```
-kamera (nastavení z gestures/camera_settings.json) → narovnaný záběr 640×360 → kostra těla (ResNet18 trt_pose, TensorRT)
+kamera (korekce kamery v gestures/gesture_cam.py) → narovnaný záběr 640×360 → kostra těla (ResNet18 trt_pose, TensorRT)
 → 8 bodů těla (ramena, lokty, zápěstí, boky) → příznaky → MLP (naše natrénované) → gesto → stavový automat → motory
 ```
 

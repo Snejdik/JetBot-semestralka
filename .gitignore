@@ -2,11 +2,10 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
-# data a velké váhy nejsou v repozitáři
-pose/data/
+# velké váhy nejsou v repozitáři (dataset pose/data/pose_data.zip v repozitáři je)
 pose/pose_data/
 gestures/data/
-*.zip
+pose/data/pose_data-*.zip
 *.engine
 *.onnx
 gesture_resnet18.pth

@@ -19,13 +19,14 @@ kamera → kostra těla (trt_pose ResNet18, TensorRT FP16) → 8 bodů těla →
 |---|---|
 | `pose/` | hlavní práce: kostra, příznaky, trénink MLP, stavový automat, řízení, notebooky (`1_sber_dat`, `2_trenink_colab`, `3_zive_gesta`), testy v `pose/nastroje/` |
 | `pose/models/` | natrénovaný klasifikátor gest (`pose_gesture.pth` + `.json`, ~25 kB) |
+| `pose/data/pose_data.zip` | **náš dataset**: 4 072 vzorků od 4 lidí (dominik 900, honza 972, jakub 1 000, miloš 1 200), šest gest; jen souřadnice bodů kostry, žádné fotky ani obličeje (~420 kB) |
 | `gestures/gesture_cam.py` | modul kamery `gesture_cam.py` (korekce rybího oka, barev, přenos náhledu), který sdílí i `pose/` |
 | `docs/DOKUMENTACE.md` | dokumentace projektu |
 
 Podrobnosti o spuštění a řízení: [pose/README.md](pose/README.md).
 
 ## Co v repozitáři není
-Naměřená data, model kostry (`Pose-ResNet18-Body` ONNX a TensorRT engine, stahuje se ze zrcadla jetson-inference a staví na JetBotu skriptem `pose/nastroje/build_engine.py`) a Wi-Fi/systémová nastavení JetBota.
+Model kostry (`Pose-ResNet18-Body` ONNX a TensorRT engine, stahuje se ze zrcadla jetson-inference a staví na JetBotu skriptem `pose/nastroje/build_engine.py`) a Wi-Fi/systémová nastavení JetBota.
 
 ## Testy
 ```bash

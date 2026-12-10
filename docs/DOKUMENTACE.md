@@ -1,7 +1,7 @@
 # Ovládání JetBota gesty paží z kostry těla: dokumentace k obhajobě
 
 Semestrální práce, JU 682_2026_ZS. Téma 6 (určení postavení člověka, kostra, v reálném čase) jako jádro, s ovládáním robota gesty (téma 5) a sledováním člověka (téma 3).
-Stav k 4. 12. 2026. Podrobnosti: `jetbot/HANDOFF.md`, `jetbot/pose/README.md`.
+Stav k 4. 12. 2026. Podrobnosti: `pose/README.md`.
 
 ---
 

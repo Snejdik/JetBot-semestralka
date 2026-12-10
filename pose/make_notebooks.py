@@ -34,7 +34,7 @@ nb05 = [
 # 5) Sběr dat kostry (běží na JetBotu)
 
 Sbíráš **body kostry** (ramena, lokty, zápěstí, boky), ne fotky: ukládají se jen čísla, žádný obličej.
-Kamera má **stejné nastavení** jako u gest rukou (`camera_settings.json`: rybí oko, barvy, ostření). Nic se tu nemění.
+Kamera má **stejné nastavení** jako při běhu (`camera_settings.json`: rybí oko, barvy, ostření). Nic se tu nemění.
 
 **Postup:** postav JetBota na stůl nebo krabici (0,5 až 0,8 m), ať kamera vidí horní půlku těla. V živém obraze musí být
 vidět zelená kostra (ramena + ruce). Vyber **gesto**, odstup se a ulož dávku (je odpočet).
@@ -71,13 +71,13 @@ import ipywidgets.widgets as widgets
 from IPython.display import display
 
 sys.path.insert(0, os.getcwd())                                   # pose_engine.py, pose_features.py
-sys.path.insert(0, '/workspace/jetbot/notebooks/gestures')        # gesture_cam.py (kamera z gest rukou)
+sys.path.insert(0, '/workspace/jetbot/notebooks/gestures')        # gesture_cam.py (modul kamery)
 from pose_engine import PoseEngine, draw
 import pose_features as pf
 from gesture_cam import GestureCamera
 
 CLASSES = pf.CLASSES_DEFAULT
-CAM_SETTINGS = '/workspace/jetbot/notebooks/gestures/camera_settings.json'   # stejná korekce jako u gest rukou
+CAM_SETTINGS = '/workspace/jetbot/notebooks/gestures/camera_settings.json'   # stejná korekce jako při běhu
 DATA_DIR = 'pose_data'
 for c in CLASSES:
     os.makedirs(os.path.join(DATA_DIR, c), exist_ok=True)
@@ -136,7 +136,7 @@ view_img = widgets.Image(format='jpeg', width=640 if FAST_NET else 427, height=3
 preview_hd = widgets.Checkbox(value=FAST_NET, description='kvalitní náhled 640×360 (doma na Endurance; na hotspotu vypni)')
 preview_hd.observe(lambda ch: (setattr(view_img, 'width', 640 if ch['new'] else 427), setattr(view_img, 'height', 360 if ch['new'] else 240)), names='value')
 stat = widgets.HTML()
-# síť: do prohlížeče jde jen zmenšený JPEG několikrát za sekundu, ne každý snímek (jako v notebooku 03 u gest rukou)
+# síť: do prohlížeče jde jen zmenšený JPEG několikrát za sekundu, ne každý snímek 
 show = widgets.Checkbox(value=True, description='posílat obraz do prohlížeče (vypnutí šetří Wi-Fi)')
 ui_fps = widgets.IntSlider(value=20 if FAST_NET else 8, min=1, max=30, description='obraz [fps]')
 
@@ -570,7 +570,7 @@ print('model: test na novém člověku', meta.get('test_accuracy'), '|', cfg_mes
     code(r'''
 camera = GestureCamera.instance(settings_file=CAM_SETTINGS, preview=False)
 camera.ui_enabled = False
-camera.square_enabled = False             # čtverec 224x224 pro gesta rukou se nepočítá (šetří CPU)
+camera.square_enabled = False             # čtverec 224x224 se nepočítá (šetří CPU)
 atexit.register(lambda: camera.stop() if camera.running else None)    # uvolní kameru i při restartu kernelu
 pose = PoseEngine()
 
@@ -594,7 +594,7 @@ view = {}                                  # narovnání záběru pro kostru + v
 
 
 def build_view():
-    """Široký záběr pro kostru má vlastní kopii nastavení kamery: camera_settings.json (gesta rukou) se nemění."""
+    """Široký záběr pro kostru má vlastní kopii nastavení kamery: camera_settings.json se nemění."""
     c = dict(camera.cfg, full_corner=cfg['full_corner'])
     if c.get('undistort', True):
         c['out_fov'] = cfg['view_fov']

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Nahraje moduly a notebooky 1_sber_dat a 3_zive_gesta (kostra, gesta na dálku) na JetBota do ~/jetbot/notebooks/pose/
-# (v Jupyteru: notebooks/pose, vedle notebooks/gestures s gesty rukou). Složku gestures nemění.
+# (v Jupyteru: notebooks/pose, vedle notebooks/gestures s modulem kamery). Složku gestures nemění.
 #   ./deploy.sh [IP]      (výchozí 172.20.10.4, případně proměnná JETBOT_IP)
 # Pozor: přepíše notebooky 1_sber_dat a 3_zive_gesta na JetBotu. Jejich karty v prohlížeči nejdřív zavři (autosave by je vrátil na starou verzi).
 # Data (pose_data/), model ani pose_config.json nepřepisuje.

@@ -282,7 +282,7 @@ class GestureCamera(traitlets.HasTraits):
         self.ui_fps = float(ui_fps)
         self.ui_quality = int(ui_quality)
         self.ui_enabled = True
-        self.square_enabled = True             # False = nepočítat čtverec 224x224 pro gesta rukou (kostra ho nepotřebuje, šetří CPU)
+        self.square_enabled = True             # False = nepočítat čtverec 224x224 (kostra ho nepotřebuje, šetří CPU)
         self.preview_enabled = bool(preview)
         self.raw = None
         self.fps = 0.0
