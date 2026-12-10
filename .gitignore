@@ -8,4 +8,3 @@ gestures/data/
 pose/data/pose_data-*.zip
 *.engine
 *.onnx
-gesture_resnet18.pth
