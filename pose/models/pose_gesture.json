@@ -1,0 +1,33 @@
+{
+ "classes": [
+  "none",
+  "both_up",
+  "one_up",
+  "t_pose",
+  "arm_left",
+  "arm_right"
+ ],
+ "features": [
+  "left_shoulder",
+  "right_shoulder",
+  "left_elbow",
+  "right_elbow",
+  "left_wrist",
+  "right_wrist",
+  "left_hip",
+  "right_hip"
+ ],
+ "nfeat": 24,
+ "hidden": 64,
+ "thr": 0.12,
+ "mode": "letterbox",
+ "test_accuracy": 0.9167,
+ "trained": "dotrénováno na všech datech",
+ "persons": [
+  "dominik",
+  "honza",
+  "jakub",
+  "milos"
+ ],
+ "samples": 4072
+}
